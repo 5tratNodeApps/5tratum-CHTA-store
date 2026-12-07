@@ -7,8 +7,8 @@ services:
     container_name: chta_admin_interface
     restart: unless-stopped
     dns:
-      -1.1.1.1
-      -8.8.8.8
+      - 1.1.1.1
+      - 8.8.8.8
     ports:
       - "8080:8080"
     volumes:
