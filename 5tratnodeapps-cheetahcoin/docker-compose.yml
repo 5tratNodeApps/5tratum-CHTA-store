@@ -16,7 +16,8 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        wget -qO /index.html "https://raw.githubusercontent.com/5tratNodeApps/5tratum-CHTA-store/main/5tratnodeapps-cheetahcoin/index.html"
+        wget -qO /data/index.html.tmp "https://raw.githubusercontent.com/5tratNodeApps/5tratum-CHTA-store/main/5tratnodeapps-cheetahcoin/index.html" && [ -s /data/index.html.tmp ] && mv /data/index.html.tmp /data/index.html
+        cp /data/index.html /index.html 2>/dev/null || true
         cat << 'EOF' > /server.js
         const http = require("http"), fs = require("fs"), { execSync } = require("child_process");
         const cfgFile = "/data/settings.json";
